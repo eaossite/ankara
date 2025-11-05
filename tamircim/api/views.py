@@ -1,10 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.generic import CreateView, ListView, DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
-from .models import User, Category
-from .forms import CustomUserCreationForm
+from .models import User, Category, Job
+from .forms import CustomUserCreationForm, JobForm
 
 class HomeView(ListView):
     model = Category
@@ -18,6 +18,18 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+class JobCreateView(LoginRequiredMixin, CreateView):
+    model = Job
+    form_class = JobForm
+    template_name = 'job_form.html'
+    success_url = reverse_lazy('home')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        category = get_object_or_404(Category, pk=self.kwargs['category_id'])
+        form.instance.category = category
+        return super().form_valid(form)
 
 class RegisterView(CreateView):
     model = User

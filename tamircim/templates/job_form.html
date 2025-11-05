@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}İş Talebi Oluştur - Tamircim{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Yeni İş Talebi Oluştur</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Talep Oluştur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                var locationInput = document.getElementById('id_location');
+                if (locationInput) {
+                    locationInput.value = 'POINT(' + position.coords.longitude + ' ' + position.coords.latitude + ')';
+                }
+            });
+        }
+    };
+</script>
+{% endblock %}
